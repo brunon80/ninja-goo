@@ -1,0 +1,175 @@
+:root {
+  --ng-black: 'Arial Black', 'Helvetica Neue', Helvetica, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ---------- start screen ---------- */
+@keyframes ng-float {
+  0% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+@keyframes ng-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ---------- level select ---------- */
+.ng-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  flex: none;
+}
+.ng-card > * {
+  position: absolute;
+}
+
+/* ---------- game ---------- */
+.game-root {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  /* Explicit so the slingshot drag area never scrolls/zooms on iOS, even if
+     the html/body touch-action is overridden by the UA. */
+  touch-action: none;
+}
+.game-root canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.ng-pause {
+  position: absolute;
+  z-index: 20;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.ng-pause img {
+  width: 100%;
+  height: 100%;
+}
+
+.ng-tutorial {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+.ng-tutorial-glass {
+  position: absolute;
+  inset: 0;
+}
+.ng-tutorial-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.ng-victory {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: none;
+}
+.ng-victory > div {
+  position: absolute;
+  transform: translateY(-50%);
+  font-family: var(--ng-black);
+  font-stretch: condensed;
+  color: #fff;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+@keyframes ng-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--bob, -20px)); }
+}
+.ng-seta {
+  position: absolute;
+  cursor: pointer;
+  animation: ng-bob 1.2s ease-in-out infinite;
+}
+
+/* ---------- options / info ---------- */
+.ng-iconbtn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.ng-info-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 20, 26, 0.92);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 28px 32px;
+  color: #fff;
+  text-align: center;
+  max-width: 90vw;
+}
+.ng-info-card h2 {
+  font-family: var(--ng-black);
+  font-stretch: condensed;
+  margin-bottom: 12px;
+}
+.ng-info-card p {
+  font-weight: 300;
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ng-info-card a {
+  color: #7fd4ff;
+}
+.ng-info-card button {
+  margin-top: 14px;
+  padding: 8px 18px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+}
